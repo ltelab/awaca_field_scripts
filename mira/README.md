@@ -162,7 +162,6 @@ chmod u+x YourScriptFileName.sh
 
 #### In push_quicklooks_epfl.sh 
 - site
-Note that this script is a 'backup' for the script running on ltesrv5 that pulls quicklooks from the mira, in case the reverse ssh tunnel breaks. Also note that this script is important for dmc as the tunnel does not stay open. Could increase time frequency of crontab for dmc.
 
 #### In make_mira_moments.py and make_mrr_moments.py
 - set operational=True

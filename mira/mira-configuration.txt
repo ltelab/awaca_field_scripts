@@ -2,14 +2,14 @@ When all these steps are finished, connect between EPFL and the mirapc using:
 
 From mirapc data user
 
-ssh -R 9099:localhost:22 lteuser@128.178.240.186 -p 22
+ssh -R 9099:localhost:22 lteuser@128.179.42.20 -p 22
 
 Where 9017 changes depending on the opu location (9017, 9047, 9085, 9099)
 
 from ltesrv5 lteuser
 
 ssh data@localhost -p 9017
-sshmiracAQ3
+sshmiracAQ3 (only if the alias has been set up)
 
 #################################################################################
 
@@ -26,7 +26,7 @@ cd autossh-1.4e
 make
 sudo make install
 
-If no internet, can still install with 
+If there is no internet, you can still install with 
 
 Copy the file autossh-1.4e.tgz to any folder on the mira pc
 tar -xf autossh-1.4e.tgz
@@ -51,7 +51,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/local/bin/autossh -M 0 -N -o "ServerAliveInterval=30" -o "ServerAliveCountMax=3" -o "ExitOnForwardFailure=yes" -R 9099:localhost:22 lteuser@128.178.240.186 -p 22
+ExecStart=/usr/local/bin/autossh -M 0 -N -o "ServerAliveInterval=30" -o "ServerAliveCountMax=3" -o "ExitOnForwardFailure=yes" -R 9099:localhost:22 lteuser@128.179.42.20 -p 22
 Restart=always
 RestartSec=10
 User=data
@@ -103,7 +103,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/local/bin/autossh -M 0 -N -o "ServerAliveInterval=30" -o "ServerAliveCountMax=3" -o "ExitOnForwardFailure=yes" -R 9099:localhost:22 lteuser@128.178.240.186 -p 22
+ExecStart=/usr/local/bin/autossh -M 0 -N -o "ServerAliveInterval=30" -o "ServerAliveCountMax=3" -o "ExitOnForwardFailure=yes" -R 9099:localhost:22 lteuser@128.179.42.19 -p 22
 Restart=always
 RestartSec=10
 User=data
@@ -122,9 +122,9 @@ We should probably use different port numbers for ltesrv2. Suggested examples ar
 public_ip=$(curl -4 -s ifconfig.me)
 
 # Send IP to remote server
-ssh lteuser@ltesrv5.epfl.ch "echo $public_ip > ~/public_ip-mira35cAQ4.log"
 ssh adminsales@salessrv1.ddns.net "echo $public_ip > ~/public_ip-mira35cAQ4.log"
 ssh radarop@aslinformatiques.ddns.net "echo $public_ip > ~/public_ip-mira35cAQ4.log"
+ssh lteuser@ltesrv5.epfl.ch "echo $public_ip > ~/public_ip-mira35cAQ4.log"
 
 Note to change the name of the log depending on the mira pc!
 Note changed from >> to > in order to overwrite the file rather than add to it.
@@ -171,5 +171,5 @@ ifconfig -a -> all details for all adaptors
 
 
 
-On the ltesrv5 side, Alejo will run a script to kill the port (every day), in case poorly closed connections leave the port open and busy.
+On the ltesrv5 side, Alejo will run a script to kill the port (every day), in case poorly-closed connections leave the port open and busy.
 
