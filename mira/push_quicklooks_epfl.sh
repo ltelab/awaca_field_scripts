@@ -9,7 +9,7 @@ umask 002
 
 SITE='d85'
 REMOTE_USER='lteuser'
-REMOTE_HOST='128.178.240.186'
+REMOTE_HOST='ltesrv5.epfl.ch'
 
 dt=$(date '+%Y/%m/%d %H:%M:%S');
 
