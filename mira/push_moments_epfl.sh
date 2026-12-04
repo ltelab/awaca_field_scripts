@@ -10,7 +10,7 @@ umask 002
 
 SITE='dmc'
 REMOTE_USER='lteuser'
-REMOTE_HOST='128.178.240.186'
+REMOTE_HOST='ltesrv5.epfl.ch'
 LOCAL_DIR_MIRA='/mom/mira_moments/'
 LOCAL_DIR_MRR='/mom/mrr_moments/'
 
